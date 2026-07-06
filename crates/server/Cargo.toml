@@ -1,0 +1,39 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.9"
+tokio = { version = "1.52.3", features = ["full"] }
+
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+
+tower-http = { version = "0.7.0", features = ["cors", "trace", "fs"] }
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+anyhow = "1"
+thiserror = "2"
+
+dotenvy = "0.15"
+
+sqlx = { version = "0.9", features = [
+  "runtime-tokio",
+  "postgres",
+  "macros",
+  "uuid",
+  "chrono",
+] }
+
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+validator = { version = "0.20", features = ["derive"] }
+
+jsonwebtoken = "10"
+argon2 = "0.5"
+
+reqwest = { version = "0.13.4", features = ["json"] }

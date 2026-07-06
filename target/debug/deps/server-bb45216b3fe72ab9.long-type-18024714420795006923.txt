@@ -1,0 +1,1 @@
+for<'a> &axum::Router<_>: tower_service::Service<axum::serve::IncomingStream<'a, tokio::net::TcpListener>>
