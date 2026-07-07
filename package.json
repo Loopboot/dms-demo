@@ -7,6 +7,8 @@
     "bacon": "bacon",
     "bacon:server": "bacon clippy-server",
     "dev": "concurrently -n \"next,rust\" -c \"cyan,green\" \"turbo dev\" \"bacon run\"",
+    "dev:web": "turbo dev --filter=web",
+    "dev:server": "bacon run",
     "lint": "turbo lint",
     "format": "turbo format",
     "typecheck": "turbo typecheck"
