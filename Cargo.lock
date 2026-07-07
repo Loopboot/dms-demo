@@ -60,6 +60,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
+name = "auth"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "chrono",
+ "jsonwebtoken",
+ "rand_core 0.6.4",
+ "serde",
+ "uuid",
+]
+
+[[package]]
 name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -424,6 +436,16 @@ dependencies = [
  "darling_core",
  "quote",
  "syn",
+]
+
+[[package]]
+name = "database"
+version = "0.1.0"
+dependencies = [
+ "dotenvy",
+ "serde",
+ "sqlx",
+ "tokio",
 ]
 
 [[package]]
@@ -1141,6 +1163,7 @@ version = "0.37.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b1f111c8c41e7c61a49cd34e44c7619462967221a6443b0ec299e0ac30cfb9b1"
 dependencies = [
+ "cc",
  "pkg-config",
  "vcpkg",
 ]
@@ -1824,11 +1847,11 @@ name = "server"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "argon2",
+ "auth",
  "axum",
  "chrono",
+ "database",
  "dotenvy",
- "jsonwebtoken",
  "reqwest",
  "serde",
  "serde_json",
@@ -2229,6 +2252,21 @@ checksum = "8e1d1b10ced5ca923a1fcb8d03e96b8d3268065d724548c0211415ff6ac6bac4"
 dependencies = [
  "core-foundation-sys",
  "libc",
+]
+
+[[package]]
+name = "tests"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "database",
+ "http-body-util",
+ "serde",
+ "serde_json",
+ "server",
+ "sqlx",
+ "tokio",
+ "tower",
 ]
 
 [[package]]

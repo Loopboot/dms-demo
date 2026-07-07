@@ -1,0 +1,17 @@
+[package]
+name = "tests"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+server = { path = "../server" }
+database = { path = "../database" }
+axum = "0.8.9"
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.52.3", features = ["rt", "macros"] }
+tower = "0.5"
+http-body-util = "0.1"
+sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite", "macros"] }
