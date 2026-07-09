@@ -1,12 +1,11 @@
+use crate::{AppState, queries};
 use axum::{
     Json, Router,
     extract::{Query, State},
     routing::get,
 };
-use serde::Serialize;
-
-use database::Database;
 use database::models::user::{User, UserFilter};
+use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct UserResponse {
@@ -24,13 +23,13 @@ impl From<User> for UserResponse {
 }
 
 async fn get_user_list(
+    State(AppState { db, .. }): State<AppState>,
     Query(filter): Query<UserFilter>,
-    State(db): State<Database>,
 ) -> Json<Vec<UserResponse>> {
-    let users = db.query_users(filter).await.unwrap_or_default();
-    Json(users.into_iter().map(UserResponse::from).collect())
+    let rows = queries::user::list_users(&db, filter).await;
+    Json(rows.into_iter().map(UserResponse::from).collect())
 }
 
-pub fn user_routes() -> Router<Database> {
+pub fn user_routes() -> Router<AppState> {
     Router::new().route("/", get(get_user_list))
 }
