@@ -1,4 +1,4 @@
-# DMS V5
+# DMS DEMO
 
 A small document management system prototype with a Rust/Axum API and a Next.js frontend. The current milestone provides local account registration, administrator approval, and JWT login.
 
