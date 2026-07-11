@@ -4,9 +4,12 @@ resolver = "2"
 
 [workspace.dependencies]
 argon2 = { version = "0.5.3", features = ["rand"] }
-jsonwebtoken = "10"
+async-trait = "0.1"
+jsonwebtoken = { version = "10", features = ["rust_crypto"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 uuid = { version = "1", features = ["v4", "serde"] }
 chrono = { version = "0.4", features = ["serde"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
+thiserror = "2.0.18"
+anyhow = "1.0.103"
