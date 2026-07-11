@@ -1,11 +1,12 @@
 use serde::{Deserialize, Serialize};
-use uuid::Uuid;
 
+pub mod errors;
 pub mod utils;
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Claims {
-    pub sub: Uuid,
+    pub sub: i64,
+    pub role: String,
     pub exp: usize,
     pub iat: usize,
 }
@@ -16,11 +17,11 @@ pub struct AuthConfig {
     pub token_expiry_hours: i64,
 }
 
-impl Default for AuthConfig {
-    fn default() -> Self {
+impl AuthConfig {
+    pub fn new(secret: impl Into<String>, token_expiry_hours: i64) -> Self {
         Self {
-            secret: String::new(),
-            token_expiry_hours: 24,
+            secret: secret.into(),
+            token_expiry_hours,
         }
     }
 }
