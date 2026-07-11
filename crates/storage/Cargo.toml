@@ -1,0 +1,15 @@
+[package]
+name = "storage"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+chrono.workspace = true
+hmac = "0.12"
+jwt = { package = "jsonwebtoken", version = "10", features = ["rust_crypto"] }
+serde.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+tokio = { version = "1", features = ["fs", "io-util"] }
