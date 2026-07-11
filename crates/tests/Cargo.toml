@@ -6,6 +6,8 @@ edition = "2024"
 [dependencies]
 server = { path = "../server" }
 database = { path = "../database" }
+auth = { path = "../auth" }
+storage = { path = "../storage" }
 axum = "0.8.9"
 serde.workspace = true
 serde_json.workspace = true
@@ -14,4 +16,3 @@ serde_json.workspace = true
 tokio = { version = "1.52.3", features = ["rt", "macros"] }
 tower = "0.5"
 http-body-util = "0.1"
-sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite", "macros"] }
